@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fus-auditory-masking"
+version = "1.0.0"
+description = "Protocol-independent auditory masking for focused ultrasound research"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [
+  {name = "Apochi Obed"},
+  {name = "Nikolai Axmacher"},
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+audio = ["sounddevice>=0.4"]
+
+[project.urls]
+Source = "https://github.com/Obediko/focused-ultrasound-auditory-masking"
+"Upstream auditory masking reference" = "https://doi.org/10.5281/zenodo.20681923"
+
+[tool.setuptools.packages.find]
+include = ["fus_auditory_masking*"]

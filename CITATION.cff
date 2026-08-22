@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this protocol-independent research software when its auditory
+  masking implementation contributes to a publication or other scholarly work.
+type: software
+title: Protocol-Independent Auditory Masking for Focused Ultrasound Research
+authors:
+  - family-names: Apochi
+    given-names: Obed
+    affiliation: Ruhr University Bochum, Germany
+    website: https://github.com/Obediko
+  - family-names: Axmacher
+    given-names: Nikolai
+    affiliation: Ruhr University Bochum, Germany
+version: 1.0.0
+date-released: 2026-08-22
+repository-code: https://github.com/Obediko/focused-ultrasound-auditory-masking
+abstract: >-
+  Protocol-independent research software for reproducible auditory masking,
+  waveform integrity verification, headphone safety checks, and generic active
+  or sham session coordination. Study targets, stimulation presets, device
+  identifiers, hardware interfaces, and calibration files are excluded.
+keywords:
+  - auditory masking
+  - focused ultrasound
+  - sham stimulation
+  - research software
+  - reproducibility
