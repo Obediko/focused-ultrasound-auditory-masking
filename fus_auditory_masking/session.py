@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 import time
 
-from .citation import SOFTWARE_CITATION
+from .citation import SOFTWARE_CITATION, SOFTWARE_DOI
 from .masking import generate_mask
 
 
@@ -18,6 +18,7 @@ class SessionResult:
             "condition": self.condition if reveal_condition else "masked",
             "audio_sha256": self.audio_sha256,
             "expected_pulses": self.expected_pulses,
+            "software_doi": SOFTWARE_DOI,
             "software_citation": SOFTWARE_CITATION,
         }
 

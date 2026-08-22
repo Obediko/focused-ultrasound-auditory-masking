@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
-from .citation import SOFTWARE_AUTHORS, SOFTWARE_CITATION, SOFTWARE_TITLE
+from .citation import SOFTWARE_AUTHORS, SOFTWARE_CITATION, SOFTWARE_DOI, SOFTWARE_TITLE
 from .config import MaskingConfig
 
 
@@ -30,6 +30,7 @@ class GeneratedMask:
         return {
             "software_title": SOFTWARE_TITLE,
             "software_authors": list(SOFTWARE_AUTHORS),
+            "software_doi": SOFTWARE_DOI,
             "software_citation": SOFTWARE_CITATION,
             "sample_rate_hz": self.sample_rate_hz,
             "channels": 2,

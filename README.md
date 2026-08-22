@@ -1,5 +1,7 @@
 # Protocol-independent auditory masking for focused ultrasound research
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22059865.svg)](https://doi.org/10.5281/zenodo.22059865)
+
 Research-only Python software for reproducible auditory masking during
 focused-ultrasound experiments. This public edition contains no unpublished
 study targets, stimulation presets, device identifiers, hardware drivers,
@@ -61,6 +63,7 @@ approval remain the responsibility of the research team.
 
 > Apochi, O., & Axmacher, N. (2026). *Protocol-Independent Auditory Masking for
 > Focused Ultrasound Research* (Version 1.0.0) [Computer software]. Zenodo.
+> https://doi.org/10.5281/zenodo.22059865
 
 Machine-readable citation metadata is available in [`CITATION.cff`](CITATION.cff).
 

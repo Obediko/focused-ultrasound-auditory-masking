@@ -13,6 +13,7 @@ from fus_auditory_masking import (
     MaskingConfig,
     SOFTWARE_AUTHORS,
     SOFTWARE_CITATION,
+    SOFTWARE_DOI,
     generate_mask,
     load_mask,
     save_mask,
@@ -83,6 +84,7 @@ class PublicMaskingTests(unittest.TestCase):
             wav, metadata_path = save_mask(generate_mask(self.config), Path(directory) / "mask")
             metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
             self.assertEqual(metadata["software_authors"], list(SOFTWARE_AUTHORS))
+            self.assertEqual(metadata["software_doi"], SOFTWARE_DOI)
             self.assertEqual(metadata["software_citation"], SOFTWARE_CITATION)
             self.assertEqual(load_mask(wav).audio_sha256, metadata["audio_sha256"])
 

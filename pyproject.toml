@@ -20,6 +20,7 @@ audio = ["sounddevice>=0.4"]
 
 [project.urls]
 Source = "https://github.com/Obediko/focused-ultrasound-auditory-masking"
+"Published software DOI" = "https://doi.org/10.5281/zenodo.22059865"
 "Upstream auditory masking reference" = "https://doi.org/10.5281/zenodo.20681923"
 
 [tool.setuptools.packages.find]

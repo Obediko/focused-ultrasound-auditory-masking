@@ -14,6 +14,8 @@ authors:
     affiliation: Ruhr University Bochum, Germany
 version: 1.0.0
 date-released: 2026-08-22
+doi: 10.5281/zenodo.22059865
+url: https://doi.org/10.5281/zenodo.22059865
 repository-code: https://github.com/Obediko/focused-ultrasound-auditory-masking
 abstract: >-
   Protocol-independent research software for reproducible auditory masking,
