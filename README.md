@@ -20,6 +20,32 @@ calibration curves, conversion files, or institution-specific workflows.
 Every study must provide its own approved stimulation parameters. This package
 does not choose, recommend, validate, or transmit sonication settings.
 
+## Relationship to the IGT auditory wrapper
+
+The public package and the [IGT FUS Auditory Masking Wrapper](https://github.com/Obediko/igt-fus-auditory-wrapper) are **separate research-software projects**, not two interchangeable hardware-control implementations.
+
+- **This repository** provides protocol-independent, reproducible auditory-mask generation and generic callbacks. It does not contain a device driver, stimulation sequence, site-specific hook, or emergency-stop control.
+- **The IGT wrapper** is a separate operator-facing integration around an existing, locally approved FUS Driving System. Its source repository documents headphone/device checks, deterministic mask generation and WAV verification, sham and guarded active workflows, session logging, and the separation between auditory playback and the manufacturer's equipment configuration.
+- **The laboratory installation** retains responsibility for generator connections, transducer configuration, acoustic delivery, sequence execution, and the physical emergency-stop procedure. Neither repository independently verifies delivered ultrasound exposure.
+
+### Operational lessons from the wrapper
+
+The wrapper work has clarified several requirements relevant to reproducible auditory masking:
+
+1. **Freeze the audio, not the ultrasound settings.** Generate a deterministic masking waveform, preserve its configuration and SHA-256 integrity record, and use matched audio across conditions when the approved protocol requires it.
+2. **Distinguish acoustic masking from sonication.** Audio-envelope or headphone-ramp settings do not modify an ultrasound pulse or the driving system's ultrasound ramp.
+3. **Keep the local integration boundary explicit.** Device identifiers, generator/transducer configuration, calibration data, pressure/focus settings, and proprietary manufacturer libraries belong in the site-local equipment environment, not this public package.
+4. **Separate software events in the audit trail.** A stimulation function returning, audio playback finishing, a driver reporting disconnection, and a backend process exiting are different events. None alone demonstrates that the prescribed ultrasound dose was delivered.
+5. **Preserve uncertainty and errors.** An interrupted sequence, shutdown exception, or unresponsive backend must not be recorded as verified ultrasound completion. A physical emergency stop must follow the laboratory's approved hardware procedure, not a purported software stop.
+
+### Wrapper validation status and limitations
+
+In an October 12, 2026 laboratory-computer test session, the wrapper operator reported **19 of 19 Python tests passing** after local changes to shutdown-response handling, worker-process lifecycle checks, and session-outcome logging. These were **offline software tests using simulated behavior**; they were not evidence of successful native-SDK teardown, emergency-stop reporting, or physical ultrasound-output verification.
+
+Those local changes were **not confirmed to be committed to the wrapper's GitHub repository** at the time of this documentation update. Consequently, the public wrapper source may not reproduce that local test result. The public package here has **not** been updated with the wrapper's process-control code, and its own test results must be evaluated separately.
+
+Before use with participants, the responsible research and equipment teams must independently verify audio levels, the approved active/sham workflow, equipment shutdown and recovery, and delivered-exposure reporting. No software exit code or successful masking test is a substitute for hardware verification.
+
 ## Installation
 
 ```bash
