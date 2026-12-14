@@ -15,6 +15,7 @@ calibration curves, conversion files, or institution-specific workflows.
 - Supports matched active and sham audio without disclosing any study protocol.
 - Validates pulse timing, headphone readiness, and digital audio limits.
 - Saves waveform integrity information and citation metadata.
+- Optionally saves masked-condition, timestamped JSONL session-event logs, with separate callback-return, playback-finished and failure events.
 - Coordinates generic study callbacks without controlling ultrasound hardware.
 
 Every study must provide its own approved stimulation parameters. This package
@@ -42,9 +43,13 @@ The wrapper work has clarified several requirements relevant to reproducible aud
 
 In an October 12, 2026 laboratory-computer test session, the wrapper operator reported **19 of 19 Python tests passing** after local changes to shutdown-response handling, worker-process lifecycle checks, and session-outcome logging. These were **offline software tests using simulated behavior**; they were not evidence of successful native-SDK teardown, emergency-stop reporting, or physical ultrasound-output verification.
 
-Those local changes were **not confirmed to be committed to the wrapper's GitHub repository** at the time of this documentation update. Consequently, the public wrapper source may not reproduce that local test result. The public package here has **not** been updated with the wrapper's process-control code, and its own test results must be evaluated separately.
+Those local changes were **not confirmed to be committed to the wrapper's GitHub repository** at the time of this documentation update. Consequently, the public wrapper source may not reproduce that local test result. The public package does **not** include the wrapper's process-control code, and its own test results must be evaluated separately.
 
 Before use with participants, the responsible research and equipment teams must independently verify audio levels, the approved active/sham workflow, equipment shutdown and recovery, and delivered-exposure reporting. No software exit code or successful masking test is a substitute for hardware verification.
+
+## Session event logging
+
+The public package now supports optional [session JSONL audit logs](docs/SESSION_AUDIT.md) using `MaskedSession.run(..., log_path="local-logs/session.jsonl")`. Log records include audio integrity hashes, timestamps and non-identifying workflow events. A callback returning is **not** a measurement of ultrasound delivery, and `session_complete` describes only the audio workflow. The sound-generation implementation and saved WAV format are unchanged. This improvement is based on lessons from the local IGT wrapper, not a transfer of its site-specific integration files.
 
 ## Conference reproducibility materials
 
