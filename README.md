@@ -46,6 +46,12 @@ Those local changes were **not confirmed to be committed to the wrapper's GitHub
 
 Before use with participants, the responsible research and equipment teams must independently verify audio levels, the approved active/sham workflow, equipment shutdown and recovery, and delivered-exposure reporting. No software exit code or successful masking test is a substitute for hardware verification.
 
+## Conference reproducibility materials
+
+For reviewers and conference participants, see the [hardware-free reproduction guide](docs/CONFERENCE_REPRODUCIBILITY.md) and [synthetic demonstration](examples/conference_demo.py). The demo checks waveform determinism and WAV integrity without operating a transducer or headphones. GitHub Actions runs the package unit tests and demo across supported Python versions.
+
+**Version distinction:** the published Zenodo citation refers to version 1.0.0. Later GitHub documentation and demonstration changes should be cited by their commit SHA unless separately archived as a new release. The latest laboratory IGT wrapper patches have not been independently retrieved from the lab computer and are not represented as incorporated into this package.
+
 ## Installation
 
 ```bash
